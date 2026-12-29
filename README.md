@@ -4,6 +4,7 @@
 [![CI](https://github.com/wpgenius/shaili/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/shaili/actions/workflows/ci.yml)
 [![Release](https://github.com/wpgenius/shaili/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/shaili/actions/workflows/release.yml)
 [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![Built with WP Repo Standard](https://img.shields.io/badge/Built_with-WP_Repo_Standard-3858e9)](https://github.com/wpgenius/wp-repo-standard)
 
 A minimal personal brand block theme with the site header as a sidebar, for consultants, coaches, speakers and writers.
 
@@ -62,7 +63,7 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 
 - **`main` is protected.** Changes go through pull requests, merged with squash. Repository admins can still bypass the rules.
 - **Every PR closes an issue.** The *Linked issue* check fails a PR whose description has no `Closes #N`. One request with several changes = one issue per change, delivered in one PR.
-- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, PHPCS (WordPress Coding Standards and PHPCompatibility), PHPStan and CSS lint.
+- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, PHPCS (WordPress Coding Standards and PHPCompatibility), PHPStan, CSS lint, `theme.json` against its schema, Theme Check, every page type rendered with `WP_DEBUG` on PHP 7.4 and 8.5, and the security sniffs on the lines the PR changes.
 - **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml):
   1. releases only if the theme zip would change (everything [`.distignore`](.distignore) doesn't exclude, compared with the last release). Docs, CI and config changes don't release;
   2. bumps the version: patch by default, or minor/major with the `release:minor` / `release:major` label on the PR;
@@ -103,7 +104,9 @@ Dark mode colours are in `assets/css/dark.css`; they override the `theme.json` p
 shaili/                   ← repo root = the theme "shaili" (https://github.com/wpgenius/shaili)
 ├── .docker/uploads.ini     # PHP upload config for Docker
 ├── .github/                # Workflows (CI, release, deploy, linked issue), scripts, issue forms, Playground blueprint
+├── .claude/skills/         # WordPress block theme skills for coding agents
 ├── bin/setup-github.sh     # Applies the GitHub settings (labels, ruleset, deploy key)
+├── bin/presubmit/          # Theme Check and WP_DEBUG checks on the packaged theme
 ├── assets/
 │   ├── css/theme.css       # Layout shell, block styles and icons (front end + editor)
 │   ├── css/dark.css        # Dark palette (front end only)
@@ -120,6 +123,8 @@ shaili/                   ← repo root = the theme "shaili" (https://github.com
 ├── templates/              # index, single, single-wide, page, page-wide, page-landing,
 │                           # archive, search, 404
 ├── composer.json, package.json  # Dev tools: PHPCS, PHPStan, stylelint
+├── AGENTS.md, CLAUDE.md    # Instructions for coding agents
+├── REQUIREMENTS.md         # What the theme must do
 ├── functions.php
 ├── phpcs.xml.dist, phpstan.neon.dist
 ├── readme.txt              # WordPress.org readme

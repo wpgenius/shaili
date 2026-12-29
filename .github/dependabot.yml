@@ -1,8 +1,8 @@
 version: 2
 updates:
   # Keeps the SHA-pinned actions in .github/workflows up to date.
-  # Dependabot PRs need no linked issue; none of these change the plugin zip
-  # unless build/ changes, so they normally make no release.
+  # Dependabot PRs need no linked issue; none of these change the theme zip,
+  # so they make no release.
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -12,9 +12,7 @@ updates:
     labels:
       - dependencies
 
-  # Dev tools from package.json (@wordpress/scripts and friends), one grouped
-  # PR a month. If CI then says build/ is out of date, check out the PR's
-  # branch, run `npm run build`, and commit the result to it.
+  # Dev tools from package.json (@wordpress/scripts and the theme.json validator), one grouped PR a month.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -27,7 +25,7 @@ updates:
     labels:
       - dependencies
 
-  # Dev tools from composer.json (PHPCS, PHPStan, PHPUnit), one grouped PR a month.
+  # Dev tools from composer.json (PHPCS, PHPStan, PHP lint, make-pot), one grouped PR a month.
   - package-ecosystem: composer
     directory: /
     schedule:

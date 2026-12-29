@@ -7,13 +7,16 @@ Closes #
 
 ## How it was tested
 
-- [ ] `composer lint`, `composer phpcs`, `composer phpstan` and `composer test` pass
-- [ ] `npm run lint` passes (and `npm run build` was run and committed after block changes)
-- [ ] Tried in WordPress (or covered by `npm run test:integration`)
+- [ ] `composer lint`, `composer phpcs` and `composer phpstan` pass
+- [ ] `npm run lint` and `npm run validate:theme-json` pass
+- [ ] Theme Check and the `WP_DEBUG` run pass (`bin/presubmit/run.sh`, or CI)
+- [ ] Tried in WordPress, front end and Site Editor
+- [ ] Security: output escaped (patterns too), input validated and sanitized (`composer security`)
 
 <!--
 Will merging this make a release? Only if the theme zip changes, that is, a
-file .distignore does not exclude (PHP, assets, build/, readme.txt...). Docs,
+file .distignore does not exclude (templates, parts, patterns, theme.json,
+style.css, assets, readme.txt...). Docs,
 tests, CI and config changes make no release. The version goes up by a patch;
 add the label release:minor or release:major for more. Don't edit the version
 or the changelog by hand: it lists the titles of the issues this PR closes

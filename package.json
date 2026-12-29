@@ -10,9 +10,13 @@
 	"scripts": {
 		"lint": "npm run lint:css",
 		"lint:css": "wp-scripts lint-style \"assets/css/**/*.css\"",
-		"format": "wp-scripts format assets"
+		"format": "wp-scripts format assets",
+		"validate:theme-json": "node bin/validate-theme-json.mjs",
+		"presubmit": "bin/presubmit/run.sh"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^37.1.0"
+		"@wordpress/scripts": "^37.1.0",
+		"ajv": "^8.17.1",
+		"ajv-draft-04": "^1.0.0"
 	}
 }

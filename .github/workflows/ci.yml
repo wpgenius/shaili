@@ -1,9 +1,13 @@
 name: CI
 
 # Checks every pull request (and pushes to main): PHP syntax on each supported
-# PHP version, WordPress Coding Standards, PHPStan static analysis and CSS lint.
-# Fitted to this block theme: the standard's plugin-only jobs (Plugin Check,
-# pre-submission checks, unit/integration tests, block build) are left out.
+# PHP version, WordPress Coding Standards, PHPStan static analysis, CSS lint,
+# theme.json (and styles/*.json) against the theme.json schema, Theme Check on
+# the theme as it ships (the release zip), and the strict pre-submission run
+# (bin/presubmit/run.sh): the theme activated with WP_DEBUG on the lowest and
+# newest PHP, every block and pattern it uses present, and home, single, page,
+# archive, search and 404 rendered without a PHP notice; and the security sniffs
+# on the lines a change adds or edits (Security).
 #
 # The last job, "CI", passes only when every other job passed. It is the one
 # check the "Protect main" ruleset requires (bin/setup-github.sh), so jobs can
@@ -92,11 +96,98 @@ jobs:
 
       - run: npm run lint
 
+  # A job of its own, so a repo can make the PHPCS job report-only (an older
+  # theme with many findings) and keep this one. It fails only on security
+  # errors in lines the change adds or edits; .github/scripts/security-check.sh
+  # explains what that can't see.
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the comparison needs the base commit
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - run: composer install --no-interaction --no-progress
+
+      # Pull requests: the lines changed against the base branch. Pushes to
+      # main: the pushed range; a first push has no range, so every finding is
+      # listed without failing.
+      - name: Security sniffs on changed lines
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            .github/scripts/security-check.sh --base "origin/$BASE_REF"
+          elif [ -z "$BEFORE" ] || [ -z "${BEFORE//0/}" ]; then
+            echo "First push: no earlier commit to compare with, so every finding is listed."
+            .github/scripts/security-check.sh --all
+          else
+            .github/scripts/security-check.sh --base "$BEFORE"
+          fi
+
+  theme-json:
+    name: theme.json schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Each file against the schema its "$schema" names.
+      - run: npm run validate:theme-json
+
+  theme-check:
+    name: Theme Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The checks the WordPress.org theme review runs, in WordPress
+      # Playground, on the theme as it ships. The folder is named after the
+      # Text Domain, as on WordPress.org. Fails on REQUIRED, and on WARNING or
+      # RECOMMENDED unless bin/presubmit/accepted-warnings.txt accepts it.
+      - name: Theme Check (strict)
+        run: bin/presubmit/run.sh check --strict
+
+  presubmit:
+    name: Pre-submission checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # bin/presubmit/run.sh in WordPress Playground: a WP_DEBUG run on the
+      # lowest and newest PHP. --strict fails the job on any notice, missing
+      # block or pattern, or page that doesn't render.
+      - name: Pre-submission checks (strict)
+        run: bin/presubmit/run.sh runtime --strict
+
   ci:
     name: CI
     # Runs even when a job above failed, so the required check always reports.
     if: always()
-    needs: [php-lint, phpcs, phpstan, css-lint]
+    needs: [php-lint, phpcs, security, phpstan, css-lint, theme-json, theme-check, presubmit]
     runs-on: ubuntu-latest
     steps:
       - name: All jobs passed
