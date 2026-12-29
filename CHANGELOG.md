@@ -9,6 +9,11 @@ Versions correspond to tags in this repository and to releases on WordPress.org.
 
 ## [Unreleased]
 
+### Social icons and file guards
+- The sidebar's LinkedIn, X and GitHub icons open those sites' home pages instead of "#", and the readme says to change them
+- The theme's PHP files stop when opened directly
+- The Social Icons gap in theme.json is written in a form WordPress 6.6 accepts
+
 ### Renamed to Shaili
 - The theme is now called Shaili (slug `shaili`): WordPress.org reported that another theme called "Meridian" from outside the directory is active on 400+ sites. The text domain, translation file, function, class, handle and pattern prefixes all changed from meridian to shaili
 - The GitHub repository moved to wpgenius/shaili, so the release zip is shaili.zip with a shaili/ folder (old URLs redirect)

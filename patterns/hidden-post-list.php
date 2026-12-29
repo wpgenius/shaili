@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:query {"queryId":2,"query":{"perPage":20,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"shaili-post-rows"} -->
 <div class="wp-block-query shaili-post-rows"><!-- wp:post-template -->

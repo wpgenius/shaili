@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_talks = array(
 	array(
 		'date'    => __( 'Aug 2025', 'shaili' ),

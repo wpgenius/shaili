@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_outcomes = array(
 	array(
 		'metric' => __( '4.8s → 1.2s', 'shaili' ),

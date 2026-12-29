@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_publications = array(
 	array(
 		'type'    => __( 'Book', 'shaili' ),

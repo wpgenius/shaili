@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_roles = array(
 	array(
 		'role'    => __( 'Co-Founder & Chief Operating Officer', 'shaili' ),

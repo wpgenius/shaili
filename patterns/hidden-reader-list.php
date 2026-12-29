@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"className":"shaili-reader-list__inner","style":{"spacing":{"blockGap":"var:preset|spacing|3"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group shaili-reader-list__inner"><!-- wp:paragraph {"className":"is-style-shaili-eyebrow shaili-reader-list__label"} -->

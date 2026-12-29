@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 // Link to the posts page when one is set, otherwise to the home page where the posts are.
 $shaili_posts_page = (int) get_option( 'page_for_posts' );
 $shaili_posts_url  = $shaili_posts_page ? get_permalink( $shaili_posts_page ) : home_url( '/' );

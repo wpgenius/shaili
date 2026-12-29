@@ -12,6 +12,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:pattern {"slug":"shaili/hero"} /-->
 
