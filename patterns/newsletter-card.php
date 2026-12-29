@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Newsletter', 'Block name', 'shaili' ); ?>"},"className":"is-style-shaili-card shaili-newsletter","style":{"spacing":{"blockGap":"var:preset|spacing|4","padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8","left":"var:preset|spacing|8","right":"var:preset|spacing|8"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-shaili-card shaili-newsletter" style="padding-top:var(--wp--preset--spacing--8);padding-right:var(--wp--preset--spacing--8);padding-bottom:var(--wp--preset--spacing--8);padding-left:var(--wp--preset--spacing--8)"><!-- wp:heading {"level":3,"fontSize":"lg"} -->

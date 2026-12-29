@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"className":"is-style-shaili-card shaili-status","style":{"spacing":{"blockGap":"var:preset|spacing|2","padding":{"top":"var:preset|spacing|4","bottom":"var:preset|spacing|4","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}}},"fontSize":"sm","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group is-style-shaili-card shaili-status has-sm-font-size" style="padding-top:var(--wp--preset--spacing--4);padding-right:var(--wp--preset--spacing--4);padding-bottom:var(--wp--preset--spacing--4);padding-left:var(--wp--preset--spacing--4)"><!-- wp:paragraph {"className":"is-style-shaili-eyebrow shaili-dot"} -->

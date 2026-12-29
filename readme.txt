@@ -63,7 +63,7 @@ No. The theme makes no requests to other sites and sets no cookies. When a visit
 
 = Where do the pattern buttons link? =
 
-So that every link works on a new site, the "Book a discovery call" and "Subscribe" buttons open an email to hello@example.com, "See recent work" goes to /work/ (the address of a page built with the "Work page" pattern) and "All posts" goes to your posts page. Replace hello@example.com with your own address, or point the buttons at your booking or signup page, in the Site Editor or the block editor.
+So that every link works on a new site, the "Book a discovery call" and "Subscribe" buttons open an email to hello@example.com, "See recent work" goes to /work/ (the address of a page built with the "Work page" pattern) and "All posts" goes to your posts page. The LinkedIn, X and GitHub icons in the sidebar open those sites' home pages: select each icon and enter the address of your own profile, or remove it. Replace hello@example.com with your own address, or point the buttons at your booking or signup page, in the Site Editor or the block editor.
 
 = How do I add a newsletter form? =
 

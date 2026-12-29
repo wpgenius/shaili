@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|12"},"blockGap":"var:preset|spacing|6"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--12)"><!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_attr__( 'Tagged: ', 'shaili' ); ?>"} /-->

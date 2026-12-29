@@ -5,6 +5,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! function_exists( 'shaili_setup' ) ) :
 	/**
 	 * Sets up theme defaults.

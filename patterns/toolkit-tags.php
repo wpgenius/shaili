@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_tags = array(
 	__( 'Strategy', 'shaili' ),
 	__( 'Planning', 'shaili' ),

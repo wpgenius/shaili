@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"style":{"spacing":{"padding":{"bottom":"var:preset|spacing|10"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--10)"><!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|rule","width":"1px","style":"solid"}},"spacing":{"padding":{"top":"var:preset|spacing|6"},"blockGap":"var:preset|spacing|3"}},"textColor":"muted","fontSize":"sm","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->

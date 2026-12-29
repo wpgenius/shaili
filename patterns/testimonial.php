@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:quote {"metadata":{"name":"<?php echo esc_attr_x( 'Testimonial', 'Block name', 'shaili' ); ?>"}} -->
 <blockquote class="wp-block-quote"><!-- wp:paragraph -->

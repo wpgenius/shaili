@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_services = array(
 	array(
 		'title' => __( 'Strategy & Planning', 'shaili' ),

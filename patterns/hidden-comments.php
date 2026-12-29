@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:comments {"style":{"spacing":{"margin":{"top":"var:preset|spacing|12"}}}} -->
 <div class="wp-block-comments" style="margin-top:var(--wp--preset--spacing--12)"><!-- wp:comments-title {"level":2,"fontSize":"2xl"} /-->

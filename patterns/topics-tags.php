@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_topics = array(
 	__( 'Doing the basics well', 'shaili' ),
 	__( 'Running a small practice', 'shaili' ),

@@ -7,6 +7,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <!-- wp:group {"className":"shaili-sidebar__inner","style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8","left":"var:preset|spacing|8","right":"var:preset|spacing|8"},"blockGap":"var:preset|spacing|6"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group shaili-sidebar__inner" style="padding-top:var(--wp--preset--spacing--8);padding-right:var(--wp--preset--spacing--8);padding-bottom:var(--wp--preset--spacing--8);padding-left:var(--wp--preset--spacing--8)"><!-- wp:group {"className":"shaili-sidebar__brand","style":{"spacing":{"blockGap":"var:preset|spacing|1"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
@@ -61,11 +63,11 @@
 <!-- /wp:group -->
 
 <!-- wp:social-links {"size":"has-small-icon-size","className":"is-style-shaili-boxed"} -->
-<ul class="wp-block-social-links has-small-icon-size is-style-shaili-boxed"><!-- wp:social-link {"url":"#","service":"linkedin"} /-->
+<ul class="wp-block-social-links has-small-icon-size is-style-shaili-boxed"><!-- wp:social-link {"url":"https://www.linkedin.com/","service":"linkedin"} /-->
 
-<!-- wp:social-link {"url":"#","service":"x"} /-->
+<!-- wp:social-link {"url":"https://x.com/","service":"x"} /-->
 
-<!-- wp:social-link {"url":"#","service":"github"} /--></ul>
+<!-- wp:social-link {"url":"https://github.com/","service":"github"} /--></ul>
 <!-- /wp:social-links --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

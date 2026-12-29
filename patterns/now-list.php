@@ -9,6 +9,8 @@
  * @package Shaili
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $shaili_now = array(
 	array(
 		'title' => __( 'Organising a community event', 'shaili' ),
