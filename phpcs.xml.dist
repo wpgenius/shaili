@@ -12,6 +12,8 @@
 	     pattern like /.claude/* would hide every file when the repo itself is
 	     checked out inside a .claude/ folder (Claude Code worktrees). -->
 	<exclude-pattern type="relative">^\.claude/*</exclude-pattern>
+	<!-- Pre-submission test scripts run in WordPress Playground, not theme code. -->
+	<exclude-pattern type="relative">^bin/presubmit/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

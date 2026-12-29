@@ -56,7 +56,7 @@ PRs are reviewed by the maintainer. Small focused changes are easier to review a
 - Use theme preset references (`var:preset|color|primary`, `var:preset|spacing|6`) — never hardcode hex values or pixel sizes that duplicate `theme.json` tokens.
 - Remove `id` attributes from image blocks and `queryId` from query blocks before committing.
 - Internationalize all user-visible strings with `esc_html__()` or `esc_html_x()`.
-- Assign patterns to the appropriate category: `shaili-hero` for hero/profile sections, `shaili-content` for everything else.
+- Assign patterns to the appropriate category: `shaili-pages` for full pages, `shaili-sections` for sections, `shaili-sidebar` for sidebar pieces.
 - Validate block markup before committing: copy the pattern into the editor and make sure no block shows "unexpected or invalid content".
 
 ### Templates & Template Parts (`templates/*.html`, `parts/*.html`)
@@ -101,8 +101,11 @@ composer install
 composer lint      # PHP syntax
 composer phpcs     # WordPress Coding Standards
 composer phpstan   # static analysis
+composer security  # security findings (CI blocks only on lines you change)
 npm install
-npm run lint       # CSS lint (Node version in .nvmrc)
+npm run lint       # CSS lint (Node 22.12 or newer)
+npm run validate:theme-json   # theme.json against its schema
+bin/presubmit/run.sh          # Theme Check and a WP_DEBUG run in WordPress Playground
 ```
 
 ---

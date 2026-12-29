@@ -31,13 +31,15 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules --exclude .claude .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/shaili.pot --slug=shaili --domain=shaili --exclude=tests,vendor,node_modules,release,.claude,.github,.docker",
+		"security": "bash .github/scripts/security-check.sh --all",
+		"make-pot": "wp i18n make-pot . languages/shaili.pot --slug=shaili --domain=shaili --exclude=bin,tests,vendor,node_modules,release,.claude,.github,.docker",
 		"phpstan": "phpstan analyse --memory-limit=1G"
 	},
 	"scripts-descriptions": {
 		"lint": "Check every PHP file for syntax errors.",
 		"phpcs": "Check code against WordPress Coding Standards.",
 		"phpcbf": "Automatically fix coding standards issues where possible.",
+		"security": "List every security finding (escaping, input, nonces, SQL); CI fails only on new ones.",
 		"make-pot": "Regenerate the translation template in languages/.",
 		"phpstan": "Static analysis (PHPStan, level set in phpstan.neon.dist)."
 	}

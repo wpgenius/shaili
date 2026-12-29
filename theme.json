@@ -766,9 +766,7 @@
 			},
 			"core/social-links": {
 				"spacing": {
-					"blockGap": {
-						"left": "var(--wp--preset--spacing--2)"
-					}
+					"blockGap": "0 var(--wp--preset--spacing--2)"
 				}
 			},
 			"core/image": {
