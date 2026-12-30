@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "wpgenius": {
+      "source": {
+        "source": "github",
+        "repo": "wpgenius/wp-repo-standard"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "wp-repo-standard@wpgenius": true
+  }
+}
