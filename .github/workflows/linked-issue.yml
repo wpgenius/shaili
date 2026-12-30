@@ -24,6 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # The shared check from WP Repo Standard. Dependabot updates this line.
-      - uses: wpgenius/wp-repo-standard/linked-issue@cdcecdb7c9089577ea6c19bbb9bdda6063f02c10 # v1.4.0
+      - uses: wpgenius/wp-repo-standard/linked-issue@de3dfd43c901dddb52f768e28471d12f1e5d25de # v1.5.0
         with:
           required: ${{ vars.REQUIRE_LINKED_ISSUE }}

@@ -16,6 +16,5 @@ GPL-2.0-or-later (see [LICENSE](LICENSE)).
 
 Synced from upstream commit: `e6d9f2b65f9d18c991c697423268418bf73cd498`
 
-Don't edit them here. The "Agent skills sync" workflow checks upstream every
-month and opens a pull request when either skill changed; improvements belong
-upstream.
+Don't edit them here. Running `/wp-repo-standard:adopt` again
+updates them; improvements belong upstream.
